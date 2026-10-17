@@ -61,6 +61,7 @@ end, { desc = "Format buffer" })
 -- Cheatsheet split window shortcuts
 vim.keymap.set("n", "<leader>cm", "<cmd>vsplit ~/.config/nvim/cheatsheet_motion.md<cr>", { desc = "Cheatsheet: Vim Motions" })
 vim.keymap.set("n", "<leader>cp", "<cmd>vsplit ~/.config/nvim/cheatsheet_plugins.md<cr>", { desc = "Cheatsheet: Plugins" })
+vim.keymap.set("n", "<leader>cl", "<cmd>vsplit ~/.config/nvim/learning_plan.md<cr>", { desc = "Cheatsheet: Learning Plan" })
 
 
 

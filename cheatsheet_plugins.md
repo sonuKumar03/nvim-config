@@ -15,6 +15,7 @@ This cheatsheet covers the customized keymaps and usage for the plugins installe
 | :--- | :--- | :--- |
 | `<leader>cm` | Vim Motions Cheatsheet | Open the core motion/editing cheatsheet in a vertical split. |
 | `<leader>cp` | Plugin Cheatsheet | Open this plugin/keymap cheatsheet in a vertical split. |
+| `<leader>cl` | Learning Plan | Open the 8-week Neovim learning plan in a vertical split. |
 
 ---
 
