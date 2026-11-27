@@ -117,13 +117,59 @@ Text objects allow you to operate on structured code blocks (like quotes, parent
 ### Treesitter Code Objects
 
 These mappings work in supported languages with a Treesitter parser installed.
+Formula: **[operator] + [a (around) / i (inside)] + [object letter]**
+
+| Object | Letter | Mnemonic | Examples |
+| :--- | :---: | :--- | :--- |
+| Function | `f` | **f**unction | `daf` (delete function), `cif` (change function body) |
+| Class | `c` | **c**lass | `vac` (select class), `dic` (delete class body) |
+| Loop | `l` | **l**oop | `dal` (delete for/while), `vil` (select loop body) |
+| Parameter | `a` | **a**rgument | `daa` (delete arg + comma), `cia` (change arg value) |
+| Conditional | `i` | **i**f | `dai` (delete if block), `vii` (select if body) |
+| Assignment | `=` | the `=` sign | `da=` (delete `x = ...`), `ci=` (change RHS) |
+| Return | `r` | **r**eturn | `dar` (delete return stmt), `yir` (yank return value) |
+
+### Treesitter Move (Jump Between Code Objects)
+
+Jump to the next or previous code structure. Works in normal, visual, and operator-pending mode.
 
 | Key | Action | Description / Tip |
 | :---: | :--- | :--- |
-| `vif` | Select inside function | Select the function body without the function declaration. |
-| `vaf` | Select entire function | Select the function, including its declaration. |
-| `vic` | Select inside class | Select the class contents without the class declaration. |
-| `vac` | Select entire class | Select the class, including its declaration. |
+| `]f` | Next function start | Jump forward to the start of the next function. |
+| `]F` | Next function end | Jump forward to the end of the next function. |
+| `[f` | Prev function start | Jump backward to the start of the previous function. |
+| `[F` | Prev function end | Jump backward to the end of the previous function. |
+| `]c` | Next class | Jump to the start of the next class. |
+| `[c` | Prev class | Jump to the start of the previous class. |
+| `]l` | Next loop | Jump to the start of the next loop. |
+| `[l` | Prev loop | Jump to the start of the previous loop. |
+| `]i` | Next conditional | Jump to the start of the next if/else. |
+| `[i` | Prev conditional | Jump to the start of the previous if/else. |
+
+Combine with operators: `d]f` deletes from cursor to the next function, `v]l` selects up to the next loop.
+
+**Repeatable with `;` and `,`**: After any move (e.g. `]f`), press `;` to repeat it forward, `,` to go backward — just like `f`/`t` motions. This also works for `f`/`F`/`t`/`T` themselves.
+
+### Treesitter Incremental Selection
+
+Expand or shrink your selection by treesitter node — no need to pick the right text object.
+
+| Key | Action | Description / Tip |
+| :---: | :--- | :--- |
+| `<CR>` | Start selection | In Normal mode, selects the treesitter node under cursor. |
+| `<CR>` | Expand selection | In Visual mode, expands to the parent node. |
+| `<BS>` | Shrink selection | In Visual mode, shrinks to the first child node. |
+
+Example: cursor on `age` in `if age > 18:` → `<CR>` selects `age` → `<CR>` selects `age > 18` → `<CR>` selects the whole `if` block → `<BS>` shrinks back down.
+
+### Treesitter Swap (Reorder Parameters)
+
+| Key | Action | Description / Tip |
+| :---: | :--- | :--- |
+| `<leader>a` | Swap parameter forward | Move the argument under cursor one position right. |
+| `<leader>A` | Swap parameter backward | Move the argument under cursor one position left. |
+
+Example: cursor on `a` in `fn(a, b, c)` → `<leader>a` → `fn(b, a, c)`.
 
 ### Surround Editing (nvim-surround)
 
