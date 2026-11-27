@@ -59,6 +59,18 @@ This cheatsheet covers the customized keymaps and usage for the plugins installe
 
 ---
 
+## Flash (Jump Anywhere)
+
+Press `s`, type 1-2 characters of your target, then press the label key to jump there instantly.
+
+| Keymap | Action | Description |
+| :--- | :--- | :--- |
+| `s` | Flash jump | Type chars → labels appear → press label to jump. Works across windows. |
+| `S` | Flash Treesitter | Labels every treesitter node around cursor. Pick one to select it. |
+| `<C-s>` | Toggle Flash Search | While in `/` search, toggle flash labels on matches. |
+
+---
+
 ## 4. Symbol Navigation (vim-illuminate)
 *   **Automatic Highlighting**: Cursor automatically highlights all occurrences of the word/symbol under cursor.
 | Keymap | Action | Description |

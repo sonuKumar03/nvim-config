@@ -140,6 +140,22 @@ return {
 		},
 	},
 
+	-- Flash: Jump anywhere on screen in 2-3 keystrokes
+	{
+		"folke/flash.nvim",
+		event = "VeryLazy",
+		opts = {
+			modes = {
+				char = { enabled = false },
+			},
+		},
+		keys = {
+			{ "s", mode = { "n", "x" }, function() require("flash").jump() end, desc = "Flash" },
+			{ "S", mode = { "n", "x" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
+			{ "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
+		},
+	},
+
 	-- Illuminate: Automatically highlight other uses of the word under cursor
 	{
 		"RRethy/vim-illuminate",
