@@ -377,6 +377,9 @@ return {
 					end, { expr = true, buffer = ev.buf, desc = "LSP: Rename Symbol (Incremental)" })
 					map("<leader>ca", vim.lsp.buf.code_action, "Code Action")
 					map("<leader>cd", vim.diagnostic.open_float, "Line Diagnostics")
+					map("<leader>uh", function()
+						vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }), { bufnr = ev.buf })
+					end, "Toggle Inlay Hints")
 					-- [d / ]d: built-in maps; float opens via jump.on_jump in options.lua
 
 					-- Telescope LSP bindings
