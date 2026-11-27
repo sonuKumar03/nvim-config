@@ -380,6 +380,8 @@ return {
 					map("<leader>uh", function()
 						vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }), { bufnr = ev.buf })
 					end, "Toggle Inlay Hints")
+					map("<leader>ci", vim.lsp.buf.incoming_calls, "Incoming Calls (who calls this)")
+					map("<leader>cO", vim.lsp.buf.outgoing_calls, "Outgoing Calls (what this calls)")
 					-- [d / ]d: built-in maps; float opens via jump.on_jump in options.lua
 
 					-- Telescope LSP bindings
