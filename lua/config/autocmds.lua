@@ -21,3 +21,15 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
 		vim.notify("File changed on disk. Buffer reloaded.", vim.log.levels.INFO)
 	end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("c-cpp-settings", { clear = true }),
+	pattern = { "c", "cpp" },
+	callback = function()
+		vim.bo.tabstop = 4
+		vim.bo.shiftwidth = 4
+		vim.bo.expandtab = true
+		vim.opt_local.makeprg = "make"
+		vim.keymap.set("n", "<leader>cb", "<cmd>make<cr>", { buffer = true, desc = "Build (make)" })
+	end,
+})

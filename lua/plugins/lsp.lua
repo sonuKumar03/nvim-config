@@ -262,6 +262,7 @@ return {
 						},
 					},
 				},
+				clangd = {},
 				marksman = {},
 				html = {
 					-- Prevent collision: If in an Angular project, angularls handles HTML templates
@@ -299,6 +300,10 @@ return {
 				group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
 				callback = function(ev)
 					local client = vim.lsp.get_client_by_id(ev.data.client_id)
+					if client and client.name == "clangd" then
+						vim.keymap.set("n", "<leader>ch", "<cmd>ClangdSwitchSourceHeader<cr>",
+							{ buffer = ev.buf, desc = "LSP: Switch Header/Source" })
+					end
 					if client and client.name == "angularls" then
 						if not client._supports_method_overridden then
 							client._supports_method_overridden = true

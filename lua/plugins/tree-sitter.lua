@@ -25,6 +25,8 @@ return {
 				"html",
 				"css",
 				"scss",
+				"c",
+				"cpp",
 			}
 
 			treesitter.setup()

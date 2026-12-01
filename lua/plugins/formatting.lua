@@ -58,6 +58,8 @@ return {
 					typescript = prettier,
 					typescriptreact = prettier,
 					go = { "goimports", "gofumpt" },
+					c = { "clang-format" },
+					cpp = { "clang-format" },
 					python = { "ruff_organize_imports", "ruff_format" },
 					json = prettier,
 					yaml = prettier,
@@ -101,6 +103,8 @@ return {
 				typescript = { "eslint_d" },
 				typescriptreact = { "eslint_d" },
 				go = { "golangcilint" },
+				c = { "cppcheck" },
+				cpp = { "cppcheck" },
 			}
 
 			local lint_group = vim.api.nvim_create_augroup("nvim-lint", { clear = true })
@@ -135,6 +139,8 @@ return {
 				"marksman",
 				"html-lsp",
 				"css-lsp",
+				"clang-format",
+				"cppcheck",
 			},
 			run_on_start = true,
 			start_delay = 3000,
