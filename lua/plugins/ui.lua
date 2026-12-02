@@ -142,6 +142,20 @@ return {
 				always_show_bufferline = true,
 				show_buffer_close_icons = false,
 				show_close_icon = false,
+				show_duplicate_prefix = false,
+				truncate_names = true,
+				max_name_length = 30,
+				tab_size = 20,
+				separator_style = "thin",
+				show_tab_indicators = true,
+				name_formatter = function(buf)
+					local rel = vim.fn.fnamemodify(buf.path, ":~:.")
+					local parts = vim.split(rel, "/")
+					if #parts <= 3 then
+						return rel
+					end
+					return parts[#parts - 2] .. "/" .. parts[#parts - 1] .. "/" .. parts[#parts]
+				end,
 			},
 		},
 	},
